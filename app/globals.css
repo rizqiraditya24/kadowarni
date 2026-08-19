@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
+@import "tailwindcss";
+
+/* Design Tokens — @theme makes these available as Tailwind utilities */
+@theme {
+  --color-primary: #f43f8a;
+  --color-primary-dark: #d4196b;
+  --color-secondary: #a855f7;
+  --color-accent: #fb923c;
+  --color-surface: #0f0a1a;
+  --color-surface-2: #1a1030;
+  --color-surface-3: #221840;
+  --color-text: #f8f4ff;
+  --color-text-muted: #9d8fba;
+  --color-border: #2d2050;
+}
+
+/*
+ * In Tailwind v4, utilities live inside @layer utilities.
+ * Custom CSS OUTSIDE layers has HIGHER cascade precedence,
+ * which means it overrides Tailwind utilities like mx-auto, px-*, py-*, text-center.
+ *
+ * Fix: Wrap base styles in @layer base, component styles in @layer components.
+ * This way Tailwind utilities always win when applied via className.
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+}
+
+@layer components {
+  /* ============ NAVIGATION ============ */
+
+  .nav-header {
+    background-color: rgba(11, 7, 22, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ============ GLASS / GRADIENTS ============ */
+
+  /* Section divider — a subtle centered gradient line between page sections */
+  .section-divider {
+    width: 100%;
+    max-width: 12rem;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.35) 50%, transparent 100%);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #f43f8a 0%, #a855f7 50%, #fb923c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ============ BUTTONS ============ */
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.2s;
+    background: linear-gradient(135deg, #f43f8a 0%, #a855f7 100%);
+    min-height: 44px;
+    box-shadow: 0 4px 20px rgba(244, 63, 138, 0.3);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(244, 63, 138, 0.45);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-text);
+    min-height: 44px;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 0.5rem;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.2s;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    min-height: 44px;
+    border: none;
+    cursor: pointer;
+    gap: 0.5rem;
+  }
+
+  .btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+  }
+
+  /* ============ FORM INPUTS ============ */
+
+  .form-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+    outline: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    font-size: 16px;
+    /* Prevents mobile browser auto-zoom */
+    min-height: 44px;
+  }
+
+  .form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(244, 63, 138, 0.15);
+  }
+
+  .form-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  /* ============ CARD ============ */
+
+  .card {
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .card-hover:hover {
+    border-color: rgba(168, 85, 247, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .glass-card {
+    background: rgba(19, 13, 36, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ============ RICH TEXT EDITOR (Tiptap) ============ */
+
+  .tiptap-editor {
+    min-height: 160px;
+    outline: none;
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .tiptap-editor p {
+    margin-bottom: 0.5rem;
+  }
+
+  .tiptap-editor p:last-child {
+    margin-bottom: 0;
+  }
+
+  .tiptap-editor ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tiptap-editor ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tiptap-editor strong {
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .tiptap-editor em {
+    font-style: italic;
+  }
+
+  .tiptap-editor u {
+    text-decoration: underline;
+  }
+
+  .tiptap-editor p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    color: #6b7280;
+    pointer-events: none;
+    height: 0;
+  }
+
+  /* Public page message */
+  .message-content p {
+    margin-bottom: 0.75rem;
+  }
+
+  .message-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .message-content ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .message-content strong {
+    font-weight: 700;
+  }
+
+  .message-content em {
+    font-style: italic;
+  }
+
+  .message-content u {
+    text-decoration: underline;
+  }
+
+  /* ============ PHOTO CAROUSEL ============ */
+
+  .photo-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .photo-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .photo-carousel-item {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+}
+
+/* ============ ANIMATIONS ============ */
+/* Animations & keyframes are kept outside layers — they don't conflict with utilities */
+
+@utility animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@utility animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(244, 63, 138, 0.3);
+  }
+
+  to {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
